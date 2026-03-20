@@ -1,0 +1,128 @@
+.function-category-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0 18px;
+}
+
+.function-category-btn {
+  min-width: 160px;
+}
+
+.function-inputs {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+
+.function-input-label {
+  display: grid;
+  gap: 6px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.function-input {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.function-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
+}
+
+.function-eval-mode {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 2px;
+  flex-wrap: wrap;
+}
+
+.function-eval-title {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.function-eval-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #374151;
+  font-size: 13px;
+}
+
+.function-eval-hint {
+  margin: 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.function-submit-error {
+  margin: 0 0 10px;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.functions-list-container {
+  max-height: 190px;
+  overflow-y: auto;
+  margin-top: 6px;
+  padding-right: 4px;
+}
+
+.functions-list {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.functions-list-item {
+  list-style: none;
+}
+
+.function-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(209, 213, 219, 0.8);
+
+  background: linear-gradient(
+    to bottom,
+    #ffffff,
+    #f3f4f6
+  );
+  width: 100%;
+
+  color: #111827;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+
+  transition: all 0.2s ease;
+}
+
+.function-btn:hover {
+  transform: translateY(-1px);
+  background: #f9fafb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.function-btn.selected {
+  border-color: #2563eb;
+  background: #dbeafe;
+}

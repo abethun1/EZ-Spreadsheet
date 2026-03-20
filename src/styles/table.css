@@ -1,0 +1,158 @@
+.table-shell{
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;                 /* clips grid + keeps corners clean */
+  background: linear-gradient(to bottom, var(--metal-0), var(--metal-1) 60%, var(--metal-2));
+  border: 1px solid rgba(209,213,219,.9);
+  box-shadow: var(--shadow-0);
+}
+
+/* top highlight line like your navbar/modal */
+.table-shell::before{
+  content:"";
+  position:absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: rgba(255,255,255,.75);
+  pointer-events:none;
+}
+
+/* make ::before work */
+.table-shell{
+  position: relative;
+}
+
+/* scrolling behavior you already had */
+.table-shell--fit{ overflow: hidden; }
+.table-shell--scroll{ overflow: auto; }
+
+/* Grid */
+.table-grid{
+  border-collapse: separate;        /* allows subtle separators without heavy borders */
+  border-spacing: 0;
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+  background: transparent;
+}
+
+.table-grid th{
+  padding: 0;
+  border-right: 1px solid rgba(209,213,219,.9);
+  border-bottom: 1px solid rgba(209,213,219,.9);
+}
+
+.corner-header{
+  width: 44px;
+  min-width: 44px;
+  background: #eef2f7;
+}
+
+.col-header{
+  height: 36px;
+  background: #eef2f7;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.row-header{
+  width: 44px;
+  min-width: 44px;
+  height: 36px;
+  background: #eef2f7;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Cells */
+.table-grid td{
+  padding: 0;
+  border-right: 1px solid rgba(229,231,235,.9);
+  border-bottom: 1px solid rgba(229,231,235,.9);
+  background: rgba(255,255,255,.75);
+}
+
+/* remove double border edges */
+.table-grid tr:last-child td{ border-bottom: 1px solid rgba(229,231,235,.9); }
+.table-grid thead tr th:last-child{ border-right: none; }
+
+/* subtle zebra striping for readability (if you have <tr>) */
+.table-grid tbody tr:nth-child(even) td{
+  background: rgba(223, 226, 230, 0.397);
+}
+
+/* Hover a row to help tracking */
+.table-grid tbody tr:hover td{
+  background: rgba(219,234,254,.35); /* light blue tint */
+}
+
+.header-selected{
+  background: #86efac;
+  color: #14532d;
+}
+
+.header-range-selected{
+  background: rgba(134,239,172,.5);
+}
+
+.table-grid td.header-range-selected{
+  background: rgba(134,239,172,.7);
+}
+
+.table-grid td.header-range-selected .cell-input{
+  background: rgba(134,239,172,.55);
+}
+
+/* Input: clean, “sheet-like”, with focus ring */
+.table-grid td.first-row-bold .cell-input{
+  font-weight: 700;
+}
+
+.table-grid td.first-col-bold .cell-input{
+  font-weight: 700;
+}
+
+.cell-input{
+  width: 100%;
+  height: 36px;
+
+  border: none;
+  background: transparent;
+
+  padding: 7px 10px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-1);
+
+  outline: none;
+  box-sizing: border-box;
+
+}
+
+/* highlight the active cell */
+.cell-input:focus{
+  background: rgba(255,255,255,.95);
+  /* Always show an active-cell ring even if CSS vars are missing */
+  box-shadow:
+    inset 0 0 0 2px #2563eb,
+    0 0 0 2px rgba(37,99,235,.18);
+}
+
+/* nicer placeholder if you use it */
+.cell-input::placeholder{
+  color: rgba(107,114,128,.7);
+}
+
+/* Optional: tighten on very small screens */
+@media (max-width: 520px){
+  .cell-input{ min-width: 90px; font-size: 13px; }
+}
